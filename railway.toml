@@ -1,0 +1,14 @@
+# ==================================================
+# ContextCraft Railway Configuration
+# ==================================================
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "backend/Dockerfile"
+
+[deploy]
+startCommand = "gunicorn app.main:create_app --factory --bind 0.0.0.0:$PORT --worker-class uvicorn.workers.UvicornWorker --workers 2 --timeout 120 --graceful-timeout 30 --keep-alive 5"
+healthcheckPath = "/api/v1/health"
+healthcheckTimeout = 10
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 5

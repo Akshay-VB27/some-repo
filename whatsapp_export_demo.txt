@@ -1,0 +1,12 @@
+1/15/26, 10:30 AM - Customer: Hello, do you sell Banarasi Silk sarees?
+1/15/26, 10:31 AM - Surat Sarees: Yes, welcome to Surat Sarees! We have a premium collection of Banarasi Silk, Kanjivaram Silk, and pure georgette sarees.
+1/15/26, 10:32 AM - Customer: What is the price range of your Banarasi collection?
+1/15/26, 10:34 AM - Surat Sarees: Our Banarasi silk sarees start from ₹3,500 and go up to ₹15,000 depending on the zari work and fabric.
+1/15/26, 10:35 AM - Customer: Do you ship to Bangalore?
+1/15/26, 10:36 AM - Surat Sarees: Yes! We offer free shipping all over India for orders above ₹2,000. It will take 3-5 business days to reach Bangalore.
+1/15/26, 10:40 AM - Customer: Can I pay cash on delivery (COD)?
+1/15/26, 10:42 AM - Surat Sarees: Yes, COD is available for orders up to ₹10,000. For orders above ₹10,000, we require online payment.
+1/15/26, 10:45 AM - Customer: What is your return policy?
+1/15/26, 10:47 AM - Surat Sarees: We have a hassle-free 7-day return policy. The saree must be unused, unwashed, and with all tags intact. We will arrange a free reverse pickup.
+1/15/26, 11:10 AM - Customer: Do you have a physical store in Surat?
+1/15/26, 11:12 AM - Surat Sarees: Yes, we are located at Shop 402, Ring Road Textile Market, Surat, Gujarat. We are open from 10 AM to 8 PM, Monday to Saturday.

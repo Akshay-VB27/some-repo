@@ -1,0 +1,100 @@
+# ==================================================
+# ContextCraft .gitignore
+# ==================================================
+
+# --------------------------------------------------
+# Environment & Secrets
+# --------------------------------------------------
+.env
+.env.local
+.env.production
+.env.staging
+.env.test
+!.env.example
+
+# --------------------------------------------------
+# Python
+# --------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.whl
+.Python
+develop-eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+pip-wheel-metadata/
+share/python-wheels/
+.installed.cfg
+MANIFEST
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.log
+.hypothesis/
+
+# --------------------------------------------------
+# Virtual Environments
+# --------------------------------------------------
+.venv/
+venv/
+ENV/
+env/
+
+# --------------------------------------------------
+# Node / Frontend
+# --------------------------------------------------
+node_modules/
+frontend/dist/
+frontend/build/
+.eslintcache
+*.tsbuildinfo
+
+# --------------------------------------------------
+# Docker
+# --------------------------------------------------
+docker-compose.override.yml
+
+# --------------------------------------------------
+# IDE
+# --------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --------------------------------------------------
+# Alembic
+# --------------------------------------------------
+backend/app/db/migrations/versions/*.pyc
+
+# --------------------------------------------------
+# Uploads (local dev)
+# --------------------------------------------------
+uploads/
+tmp/
+
+# --------------------------------------------------
+# OS
+# --------------------------------------------------
+*.bak
+*.tmp
+*.temp
+*.db

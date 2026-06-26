@@ -1,0 +1,110 @@
+# ==================================================
+# ContextCraft Docker Compose — Development
+# ==================================================
+# Usage: docker compose up --build
+# ==================================================
+
+services:
+  # ------------------------------------------------
+  # PostgreSQL + pgvector
+  # ------------------------------------------------
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: contextcraft-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: contextcraft
+      POSTGRES_PASSWORD: contextcraft_dev
+      POSTGRES_DB: contextcraft
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/scripts/init-db.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U contextcraft -d contextcraft"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # ------------------------------------------------
+  # Redis
+  # ------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: contextcraft-redis
+    restart: unless-stopped
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  # ------------------------------------------------
+  # Backend (FastAPI)
+  # ------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: development
+    container_name: contextcraft-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://contextcraft:contextcraft_dev@postgres:5432/contextcraft
+      - REDIS_URL=redis://redis:6379/0
+      - APP_ENV=development
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - backend-cache:/app/.ruff_cache
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ------------------------------------------------
+  # Frontend (Vite dev server)
+  # ------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: development
+    container_name: contextcraft-frontend
+    restart: unless-stopped
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000/api/v1
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+    driver: local
+  redisdata:
+    driver: local
+  backend-cache:
+    driver: local
